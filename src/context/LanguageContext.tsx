@@ -28,6 +28,13 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>('ckb');
 
+  useEffect(() => {
+    const savedLang = localStorage.getItem('app_language') as Language;
+    if (savedLang && ['ckb', 'bad', 'ar', 'en'].includes(savedLang)) {
+      setLanguageState(savedLang);
+    }
+  }, []);
+
   const direction: Direction = language === 'en' ? 'ltr' : 'rtl';
 
   useEffect(() => {
@@ -37,6 +44,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
+    localStorage.setItem('app_language', lang);
   };
 
   const t = translations[language] || ckb;
