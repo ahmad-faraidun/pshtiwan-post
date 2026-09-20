@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+:root {
+  --primary-cyan: #00b4d8;
+  --primary-cyan-hover: #0096b4;
+  --electric-cyan: #00e5ff;
+  --dark-cyan: #002b36;
+  --deep-navy: #00171f;
+  --cyan-ice: #eefcff;
+  --cyan-light: #d8f8ff;
+  --cyan-glow: rgba(0, 229, 255, 0.35);
+  --white: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --border-light: rgba(0, 180, 216, 0.18);
+  --border-cyan-glow: rgba(0, 229, 255, 0.4);
+  
+  --font-arabic: 'Noto Sans Arabic', 'Rubik', sans-serif;
+  --font-sans: 'Outfit', 'Rubik', sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-cyan: 0 10px 30px -5px rgba(0, 180, 216, 0.25);
+  --shadow-glow: 0 0 25px rgba(0, 229, 255, 0.4);
+  --shadow-glass: 0 20px 40px rgba(0, 30, 40, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-arabic);
+}
+
+body {
+  background-color: #f8fafc;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* RTL / LTR Helpers */
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+[dir="ltr"] {
+  font-family: var(--font-sans);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--primary-cyan), var(--dark-cyan));
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-cyan);
+}
+
+/* Background Gradients & Glow Utilities */
+.bg-cyan-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 180, 216, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 180, 216, 0.06) 1px, transparent 1px);
+}
+
+.bg-cyan-gradient-radial {
+  background: radial-gradient(circle at 50% 20%, rgba(0, 229, 255, 0.15) 0%, rgba(0, 180, 216, 0.05) 50%, transparent 80%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #007791 0%, #00b4d8 50%, #00e5ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-light {
+  background: linear-gradient(135deg, #ffffff 0%, #b0f2ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-cyan-primary {
+  background: linear-gradient(135deg, var(--primary-cyan) 0%, #0096b4 100%);
+}
+
+.bg-cyan-electric {
+  background: linear-gradient(135deg, var(--electric-cyan) 0%, var(--primary-cyan) 100%);
+}
+
+.bg-dark-cyan {
+  background: linear-gradient(135deg, #001f29 0%, #003746 100%);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 180, 216, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-hover:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-cyan-glow);
+  box-shadow: var(--shadow-cyan), var(--shadow-glow);
+}
+
+.glass-card-dark {
+  background: rgba(0, 30, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  color: var(--white);
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* Modern Cyan Button Styles */
+.btn-cyan {
+  background: linear-gradient(135deg, #00b4d8 0%, #0093b1 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  padding: 12px 28px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 180, 216, 0.3);
+}
+
+.btn-cyan:hover {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b4d8 100%);
+  color: #00252e;
+  box-shadow: 0 8px 28px rgba(0, 229, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-cyan-outline {
+  background: transparent;
+  color: var(--primary-cyan);
+  border: 2px solid var(--primary-cyan);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  padding: 10px 26px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-cyan-outline:hover {
+  background: rgba(0, 180, 216, 0.08);
+  border-color: var(--electric-cyan);
+  color: #007791;
+  transform: translateY(-2px);
+}
+
+/* Custom slider input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 5px;
+  background: #e2e8f0;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--electric-cyan);
+  border: 3px solid var(--primary-cyan);
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+  transition: transform 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
