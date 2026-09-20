@@ -29,6 +29,41 @@ export const Navbar: React.FC = () => {
     { label: t.navFaq, href: '#faq' },
   ];
 
+  const scrollToTarget = (href: string) => {
+    setMobileMenuOpen(false);
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (!element) return;
+
+    const headerOffset = 80;
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+    const startPosition = window.scrollY;
+    const distance = offsetPosition - startPosition;
+    const duration = 500;
+    let start: number | null = null;
+
+    const animation = (currentTime: number) => {
+      if (start === null) start = currentTime;
+      const timeElapsed = currentTime - start;
+      const progress = Math.min(timeElapsed / duration, 1);
+      
+      // easeInOutCubic for a smooth start, fast middle, and smooth end
+      const ease = progress < 0.5 
+        ? 4 * progress * progress * progress 
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      
+      window.scrollTo(0, startPosition + distance * ease);
+
+      if (timeElapsed < duration) {
+        requestAnimationFrame(animation);
+      }
+    };
+
+    requestAnimationFrame(animation);
+  };
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -113,6 +148,7 @@ export const Navbar: React.FC = () => {
               <a
                 key={idx}
                 href={link.href}
+                onClick={(e) => { e.preventDefault(); scrollToTarget(link.href); }}
                 style={{
                   padding: '8px 16px',
                   fontSize: '13px',
@@ -263,7 +299,8 @@ export const Navbar: React.FC = () => {
                   initial={{ x: direction === 'rtl' ? 20 : -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: idx * 0.06 }}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => { e.preventDefault(); scrollToTarget(link.href); }}
+                  whileTap={{ scale: 0.95, backgroundColor: '#ecfeff', color: '#0891b2' }}
                   style={{
                     padding: '12px 16px',
                     fontSize: '14px',
@@ -273,8 +310,6 @@ export const Navbar: React.FC = () => {
                     textDecoration: 'none',
                     transition: 'all 0.2s',
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#ecfeff'; e.currentTarget.style.color = '#0891b2'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#334155'; }}
                 >
                   {link.label}
                 </motion.a>
